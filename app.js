@@ -2697,6 +2697,10 @@
         ? risks.map(r => `<div class="radar-item ${r.level}">${r.text}</div>`).join('')
         : '<div class="radar-item">✅ Nenhum risco crítico identificado na Sprint ativa.</div>';
     }
+
+    if (typeof window.initExecutiveDevForecast === 'function') {
+      window.initExecutiveDevForecast();
+    }
   }
 
   function calculateDemandEstimate({ complexity = 'Média', devHours = 28 } = {}) {
@@ -5659,7 +5663,7 @@
   };
 
   // =========================================================================
-  // OCP — IDENTIDADE COMERCIAL (Operations & Projects Center)
+  // DASHBOARD EXECUTIVO — PREVISÃO DE DISPONIBILIDADE POR DEV (ÁGIL + CASCATA)
   // =========================================================================
   (function applyOcpBranding() {
     document.title = 'OCP — Operations & Projects Center';
@@ -5680,4 +5684,185 @@
       apply();
     }
   })();
+  const capState = { mode: 'chart' };
+  const CAP_DAY_MS = 86400000;
+  const CAP_WORK_HOURS = typeof PRODUCTIVE_HOURS_PER_DAY === 'number' ? PRODUCTIVE_HOURS_PER_DAY : 6;
+
+  function capToIso(dt) {
+    return dt.toISOString().slice(0, 10);
+  }
+
+  function capBuildHorizon(startIso, granularity = 'daily') {
+    const base = new Date(`${startIso || '2026-12-21'}T12:00:00`);
+    const count = granularity === 'weekly' ? 6 : 10;
+    const buckets = [];
+    for (let i = 0; i < count; i++) {
+      const d = new Date(base.getTime() + i * CAP_DAY_MS * (granularity === 'weekly' ? 7 : 1));
+      const isWeekend = granularity === 'daily' && (d.getDay() === 0 || d.getDay() === 6);
+      buckets.push({
+        iso: capToIso(d),
+        label: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
+        isWeekend,
+        capacity: isWeekend ? 0 : (granularity === 'weekly' ? CAP_WORK_HOURS * 5 : CAP_WORK_HOURS),
+        load: 0
+      });
+    }
+    return buckets;
+  }
+
+  function capGetEffortHours(item, mode) {
+    const planned = Math.max(0, Number(item.planned) || 0);
+    const executed = Math.max(0, Number(item.executed) || 0);
+    if (mode === 'executed') return executed;
+    if (mode === 'planned') return planned;
+    return item.status === 'concluido' ? 0 : Math.max(0, planned - executed);
+  }
+
+  function capComputeForecast(startIso, granularity, userFilter, effortMode) {
+    const devs = (state.users || []).filter(u => u.role === 'DEV' && u.active !== false);
+    const filteredDevs = userFilter && userFilter !== 'ALL' ? devs.filter(d => d.id === userFilter) : devs;
+    const activeItems = [
+      ...(state.cards || []).filter(c => c.status !== 'cancelado'),
+      ...(state.cascadeItems || []).filter(t => t.status !== 'cancelado')
+    ];
+
+    return filteredDevs.map(dev => {
+      const buckets = capBuildHorizon(startIso, granularity);
+      const workBuckets = buckets.filter(b => b.capacity > 0);
+      const devItems = activeItems.filter(it => it.assigneeId === dev.id);
+      const totalHours = devItems.reduce((acc, it) => acc + capGetEffortHours(it, effortMode), 0);
+
+      if (workBuckets.length && totalHours > 0) {
+        const perBucket = totalHours / workBuckets.length;
+        workBuckets.forEach(b => { b.load = +(b.load + perBucket).toFixed(1); });
+      }
+
+      const maxEnd = devItems.map(i => i.endDate).filter(Boolean).sort().pop() || null;
+      const overloadBuckets = buckets.filter(b => b.capacity > 0 && b.load > b.capacity).length;
+      const freeLabel = totalHours <= 0
+        ? 'Livre agora'
+        : overloadBuckets > 0
+          ? `Sobrecarga (${totalHours.toFixed(1)}h)`
+          : `Carga pendente: ${totalHours.toFixed(1)}h${maxEnd ? ` • até ${maxEnd}` : ''}`;
+
+      return { dev, buckets, totalHours, freeLabel };
+    });
+  }
+
+  window.renderCapForecast = function renderCapForecast() {
+    const body = document.getElementById('capForecastBody');
+    if (!body) return;
+
+    const startIso = document.getElementById('capStartDate')?.value || '2026-12-21';
+    const granularity = document.getElementById('capGranularity')?.value || 'daily';
+    const userFilter = document.getElementById('capUserFilter')?.value || 'ALL';
+    const effortMode = document.getElementById('capEffortMode')?.value || 'calculated';
+
+    const rows = capComputeForecast(startIso, granularity, userFilter, effortMode);
+
+    if (capState.mode === 'list') {
+      body.innerHTML = `
+        <table class="ocp-cap-table">
+          <thead>
+            <tr><th>DEV</th><th>Itens Ativos</th><th>Horas no Escopo</th><th>Previsão</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><strong>${r.dev.name}</strong></td>
+                <td>${([...(state.cards || []), ...(state.cascadeItems || [])].filter(i => i.assigneeId === r.dev.id && i.status !== 'cancelado').length)}</td>
+                <td>${r.totalHours.toFixed(1)}h</td>
+                <td>${r.freeLabel}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      return;
+    }
+
+    const isLight = document.body.classList.contains('light-mode');
+    const axisColor = isLight ? '#64748b' : '#93b4d4';
+    const lineColor = '#fb923c';
+
+    body.innerHTML = rows.map(r => {
+      const w = 760, h = 132, padL = 36, padB = 24, padT = 14;
+      const maxVal = Math.max(10, ...r.buckets.map(b => Math.max(b.capacity, b.load)));
+      const stepX = (w - padL - 12) / Math.max(1, r.buckets.length);
+
+      const bars = r.buckets.map((b, i) => {
+        const ratio = b.capacity > 0 ? b.load / b.capacity : (b.load > 0 ? 2 : 0);
+        const color = ratio > 1 ? '#dc2626' : ratio >= 0.75 ? '#d97706' : '#16a34a';
+        const bh = Math.min(h - padT - padB, (b.load / maxVal) * (h - padT - padB));
+        const x = padL + i * stepX + stepX * 0.22;
+        const bw = Math.max(10, stepX * 0.56);
+        const y = h - padB - bh;
+        return `
+          ${b.load > 0 ? `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="${color}"/>` : ''}
+          <text x="${x + bw / 2}" y="${h - 7}" font-size="10" text-anchor="middle" fill="${axisColor}">${b.label}</text>
+        `;
+      }).join('');
+
+      const pts = r.buckets.map((b, i) => {
+        const x = padL + i * stepX + stepX / 2;
+        const y = h - padB - (b.capacity / maxVal) * (h - padT - padB);
+        return `${x},${y}`;
+      }).join(' ');
+
+      return `
+        <div class="ocp-cap-row">
+          <div class="ocp-cap-user-meta">
+            <strong>${r.dev.name}</strong>
+            <span class="ocp-cap-free-tag">${r.freeLabel}</span>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:132px;display:block;">
+            <line x1="${padL}" y1="${h - padB}" x2="${w - 8}" y2="${h - padB}" stroke="${axisColor}" stroke-opacity="0.35"/>
+            ${bars}
+            <polyline fill="none" stroke="${lineColor}" stroke-width="2.5" points="${pts}"/>
+          </svg>
+        </div>`;
+    }).join('');
+  };
+
+  window.initExecutiveDevForecast = function initExecutiveDevForecast() {
+    const sel = document.getElementById('capUserFilter');
+    if (sel) {
+      const prev = sel.value || 'ALL';
+      sel.innerHTML = '<option value="ALL">Todos os DEVs</option>';
+      (state.users || [])
+        .filter(u => u.role === 'DEV' && u.active !== false)
+        .forEach(u => sel.add(new Option(u.name, u.id)));
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    const listBtn = document.getElementById('capViewListBtn');
+    const chartBtn = document.getElementById('capViewChartBtn');
+    if (listBtn && !listBtn.dataset.bound) {
+      listBtn.dataset.bound = '1';
+      listBtn.addEventListener('click', () => {
+        capState.mode = 'list';
+        listBtn.classList.add('is-active');
+        chartBtn?.classList.remove('is-active');
+        window.renderCapForecast();
+      });
+    }
+    if (chartBtn && !chartBtn.dataset.bound) {
+      chartBtn.dataset.bound = '1';
+      chartBtn.addEventListener('click', () => {
+        capState.mode = 'chart';
+        chartBtn.classList.add('is-active');
+        listBtn?.classList.remove('is-active');
+        window.renderCapForecast();
+      });
+    }
+    const applyBtn = document.getElementById('capApplyBtn');
+    if (applyBtn && !applyBtn.dataset.bound) {
+      applyBtn.dataset.bound = '1';
+      applyBtn.addEventListener('click', () => window.renderCapForecast());
+    }
+    window.renderCapForecast();
+  };
+
+  if (document.getElementById('exec-dev-forecast-section')) {
+    window.initExecutiveDevForecast();
+  }
 })();
