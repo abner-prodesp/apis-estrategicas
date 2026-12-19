@@ -413,6 +413,7 @@ body.light-mode .alert-error {
 .toolbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -794,6 +795,7 @@ body.light-mode .alert-error {
     grid-template-columns: 1fr;
   }
 }
+
 /* === Módulo Demandas em Cascata & Gantt === */
 .kanban-card.is-cascade {
   background: rgba(16, 185, 129, 0.14);
@@ -801,7 +803,7 @@ body.light-mode .alert-error {
   box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.2);
 }
 
-body.light-theme .kanban-card.is-cascade {
+body.light-mode .kanban-card.is-cascade {
   background: #dcfce7;
   border-color: #22c55e;
 }
@@ -812,7 +814,7 @@ body.light-theme .kanban-card.is-cascade {
   border: 1px solid rgba(52, 211, 153, 0.45);
 }
 
-body.light-theme .badge-cascade {
+body.light-mode .badge-cascade {
   background: #bbf7d0;
   color: #166534;
   border-color: #4ade80;
@@ -820,22 +822,22 @@ body.light-theme .badge-cascade {
 
 .gantt-wrapper {
   overflow-x: auto;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
 }
 
 .gantt-header {
   display: grid;
   grid-template-columns: 260px 1fr;
-  background: rgba(15, 23, 42, 0.65);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--bg-surface-strong);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .gantt-task-col-head {
   padding: 10px 12px;
   font-weight: 600;
   font-size: 12px;
-  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  border-right: 1px solid var(--border-subtle);
 }
 
 .gantt-days-head {
@@ -846,19 +848,19 @@ body.light-theme .badge-cascade {
   padding: 10px 4px;
   font-size: 11px;
   text-align: center;
-  border-right: 1px dashed rgba(148, 163, 184, 0.15);
+  border-right: 1px dashed var(--border-subtle);
 }
 
 .gantt-row {
   display: grid;
   grid-template-columns: 260px 1fr;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid var(--border-subtle);
   min-height: 62px;
 }
 
 .gantt-task-info {
   padding: 8px 12px;
-  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -918,27 +920,17 @@ body.light-theme .badge-cascade {
   font-weight: 700;
   white-space: nowrap;
 }
-/* === Card em Transbordo (Amarelo) === */
+
+/* === Cards de Transbordo e Atraso === */
 .kanban-card.is-overflow {
   background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(251, 191, 36, 0.72);
+  border-color: #eab308;
   box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.25);
 }
 
 body.light-mode .kanban-card.is-overflow {
   background: #fef3c7;
   border-color: #f59e0b;
-}
-
-.badge-overflow {
-  background: rgba(245, 158, 11, 0.24);
-  color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.55);
-}
-
-.kanban-card.is-overflow {
-  border-color: #eab308;
-  background: rgba(234, 179, 8, 0.12);
 }
 
 .badge-overflow {
@@ -952,6 +944,7 @@ body.light-mode .badge-overflow {
   color: #92400e;
   border-color: #f59e0b;
 }
+
 .kanban-card.is-carried-late {
   border-color: #64748b;
   background: rgba(100, 116, 139, 0.14);
@@ -973,111 +966,8 @@ body.light-mode .badge-carried-late {
   color: #334155;
   border-color: #94a3b8;
 }
-/* === GANTT ESTILO MS PROJECT === */
-.msp-container {
-  display: flex;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 8px;
-  overflow: hidden;
-  font-size: 11px;
-  background: rgba(10, 15, 28, 0.75);
-}
-.msp-left-grid {
-  min-width: 470px;
-  max-width: 470px;
-  border-right: 2px solid rgba(148, 163, 184, 0.35);
-  flex-shrink: 0;
-}
-.msp-grid-head, .msp-grid-row {
-  display: grid;
-  grid-template-columns: 38px 1fr 42px 60px 60px 38px;
-  align-items: center;
-  height: 30px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-}
-.msp-grid-head {
-  height: 38px;
-  font-weight: 700;
-  background: rgba(15, 23, 42, 0.95);
-  color: #e2e8f0;
-}
-.msp-grid-row > div, .msp-grid-head > div {
-  padding: 0 5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.msp-grid-row.is-summary {
-  background: rgba(30, 41, 59, 0.65);
-  font-weight: 700;
-}
-.msp-grid-row.is-task { cursor: pointer; }
-.msp-grid-row.is-task:hover { background: rgba(34, 211, 238, 0.08); }
-.msp-toggle-btn {
-  width: 14px; height: 14px; line-height: 12px;
-  margin-right: 5px; padding: 0;
-  border: 1px solid #94a3b8; background: transparent;
-  color: #e2e8f0; font-size: 10px; cursor: pointer;
-}
-.msp-right-tl { overflow-x: auto; flex: 1; }
-.msp-tl-head {
-  display: grid;
-  height: 38px;
-  background: rgba(15, 23, 42, 0.95);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-}
-.msp-day-head {
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  border-right: 1px solid rgba(148, 163, 184, 0.1);
-  color: #cbd5e1; font-size: 10px;
-}
-.msp-day-head.is-weekend { background: rgba(148, 163, 184, 0.1); color: #64748b; }
-.msp-tl-body { position: relative; }
-.msp-tl-row {
-  position: relative;
-  height: 30px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-}
-.msp-summary-bar {
-  position: absolute;
-  top: 11px; height: 6px;
-  background: #e2e8f0;
-  border-radius: 1px;
-}
-.msp-summary-bar::before, .msp-summary-bar::after {
-  content: ''; position: absolute; top: 6px;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid #e2e8f0;
-}
-.msp-summary-bar::before { left: 0; }
-.msp-summary-bar::after { right: 0; }
-.msp-task-bar {
-  position: absolute;
-  top: 8px; height: 14px;
-  border-radius: 2px;
-  cursor: pointer;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.msp-task-bar.is-normal { background: #3b82f6; }
-.msp-task-bar.is-critical { background: #ef4444; }
-.msp-task-fill {
-  height: 4px;
-  margin-top: 5px;
-  background: rgba(15, 23, 42, 0.75);
-}
-.msp-arrows-svg {
-  position: absolute;
-  top: 0; left: 0;
-  pointer-events: none;
-}
 
-/* =========================================================================
-   OCP — GANTT (.msp-*) ALINHADO AO TEMA (LIGHT ICE AZURE + DARK GLASS)
-   ========================================================================= */
-
+/* === GANTT ESTILO MS PROJECT (.msp-*) === */
 .msp-container {
   display: flex;
   border: 1px solid var(--border-subtle);
@@ -1267,4 +1157,198 @@ body.light-mode .msp-arrows-svg path {
 
 body:not(.light-mode) .msp-arrows-svg path {
   stroke: #7dd3fc;
+}
+
+/* =========================================================================
+   OCP — REFINAMENTO VISUAL: DASHBOARD FORECAST & FILTROS CASCATA
+   ========================================================================= */
+#exec-dev-forecast-section.ocp-cap-forecast {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 12px 30px rgba(15, 41, 74, 0.08);
+}
+
+#exec-dev-forecast-section .ocp-cap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#exec-dev-forecast-section .ocp-seg-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+#exec-dev-forecast-section .ocp-seg-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-main);
+  background: transparent;
+  transition: all 0.18s ease;
+}
+
+#exec-dev-forecast-section .ocp-seg-btn.is-active {
+  background: linear-gradient(135deg, var(--cyan), #38bdf8);
+  color: #050811;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+}
+
+#exec-dev-forecast-section .ocp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+#exec-dev-forecast-section .ocp-field input,
+#exec-dev-forecast-section .ocp-field select,
+#tab-cascade .toolbar select,
+#tab-cascade .toolbar input[type="date"],
+#tab-cascade .toolbar input[type="text"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#exec-dev-forecast-section .ocp-field select,
+#tab-cascade .toolbar select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+#exec-dev-forecast-section .ocp-field input:focus,
+#exec-dev-forecast-section .ocp-field select:focus,
+#tab-cascade .toolbar select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+#exec-dev-forecast-section #capApplyBtn {
+  height: 36px;
+  padding: 0 18px;
+}
+
+#exec-dev-forecast-section .ocp-cap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#exec-dev-forecast-section .ocp-cap-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+#exec-dev-forecast-section .ocp-cap-legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+#exec-dev-forecast-section .ocp-cap-legend .dot.ok { background: #16a34a; }
+#exec-dev-forecast-section .ocp-cap-legend .dot.warn { background: #d97706; }
+#exec-dev-forecast-section .ocp-cap-legend .dot.over { background: #dc2626; }
+#exec-dev-forecast-section .ocp-cap-legend .bar.est {
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: #94a3b8;
+}
+#exec-dev-forecast-section .ocp-cap-legend .bar.real {
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: #0284c7;
+}
+#exec-dev-forecast-section .ocp-cap-legend .line.avail {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  border-radius: 999px;
+  background: #fb923c;
+}
+
+#tab-cascade .toolbar {
+  margin-top: 12px;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+#exec-dev-forecast-section .ocp-cap-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ocp-cap-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ocp-cap-free-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.ocp-cap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ocp-cap-table th,
+.ocp-cap-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+@media (max-width: 780px) {
+  #exec-dev-forecast-section .ocp-cap-row {
+    grid-template-columns: 1fr;
+  }
 }
