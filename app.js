@@ -4629,23 +4629,180 @@
     const ganttEl = $('#cascade-gantt-chart');
     if (!ganttEl) return;
 
-    const svgData = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680">
-        <rect width="100%" height="100%" fill="#0b1120" />
-        <foreignObject x="16" y="16" width="1168" height="648">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="color:#f8fafc;font-family:sans-serif;">
-            ${ganttEl.innerHTML}
-          </div>
-        </foreignObject>
-      </svg>
-    `;
+    const filteredItems = typeof getFilteredCascadeItems === 'function'
+      ? getFilteredCascadeItems()
+      : (state.cascadeItems || []);
+
+    const dated = (filteredItems || []).filter(it => it.startDate && it.endDate);
+    if (!dated.length) {
+      toast('Nenhuma tarefa com datas válidas para exportar.', 'warn');
+      return;
+    }
+
+    const isLight = document.body.classList.contains('light-mode');
+    const c = isLight
+      ? {
+          bg: '#f4f9ff',
+          panel: '#ffffff',
+          headBg: '#e0f0ff',
+          summaryBg: '#edf6ff',
+          border: '#c7dff5',
+          text: '#09182b',
+          muted: '#355473',
+          weekend: '#eef4fa',
+          summaryBar: '#0f294a',
+          normalBar: '#0284c7',
+          criticalBar: '#e11d48',
+          fill: 'rgba(255,255,255,0.35)',
+          arrow: '#47688a'
+        }
+      : {
+          bg: '#071226',
+          panel: '#0c1b36',
+          headBg: '#10254a',
+          summaryBg: '#12284f',
+          border: '#1e3a68',
+          text: '#f0f7ff',
+          muted: '#93b4d4',
+          weekend: '#0a1830',
+          summaryBar: '#bae6fd',
+          normalBar: '#38bdf8',
+          criticalBar: '#f43f5e',
+          fill: 'rgba(255,255,255,0.28)',
+          arrow: '#7dd3fc'
+        };
+
+    const esc = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const dayMs = 86400000;
+    const parseDay = (iso) => new Date(`${iso}T12:00:00`).getTime();
+    const minTs = Math.min(...dated.map(it => parseDay(it.startDate)));
+    const maxTs = Math.max(...dated.map(it => parseDay(it.endDate)));
+    const totalDays = Math.max(1, Math.round((maxTs - minTs) / dayMs) + 1);
+
+    const rows = typeof buildWbsRows === 'function' ? buildWbsRows(dated) : dated;
+    const criticalIds = typeof computeCriticalTaskIds === 'function'
+      ? computeCriticalTaskIds(rows)
+      : new Set();
+
+    const rowIndexById = new Map();
+    rows.forEach((r, idx) => { if (!r.isSummary) rowIndexById.set(r.id, idx); });
+
+    const leftW = 470;
+    const dayW = 28;
+    const headH = 42;
+    const rowH = 30;
+    const tlW = totalDays * dayW;
+    const totalW = leftW + tlW;
+    const totalH = headH + rows.length * rowH;
+
+    const colX = { id: 10, name: 48, dur: 278, start: 322, end: 382, pred: 438 };
+    const dowLetters = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+    const parts = [];
+
+    parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, Arial, sans-serif">`);
+    parts.push(`<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${c.arrow}"/></marker></defs>`);
+    parts.push(`<rect width="${totalW}" height="${totalH}" fill="${c.bg}"/>`);
+    parts.push(`<rect x="0" y="0" width="${leftW}" height="${totalH}" fill="${c.panel}"/>`);
+
+    parts.push(`<rect x="0" y="0" width="${totalW}" height="${headH}" fill="${c.headBg}"/>`);
+    parts.push(`<text x="${colX.id}" y="25" font-size="11" font-weight="700" fill="${c.text}">ID</text>`);
+    parts.push(`<text x="${colX.name}" y="25" font-size="11" font-weight="700" fill="${c.text}">Nome da Tarefa</text>`);
+    parts.push(`<text x="${colX.dur}" y="25" font-size="11" font-weight="700" fill="${c.text}">Dur.</text>`);
+    parts.push(`<text x="${colX.start}" y="25" font-size="11" font-weight="700" fill="${c.text}">Início</text>`);
+    parts.push(`<text x="${colX.end}" y="25" font-size="11" font-weight="700" fill="${c.text}">Fim</text>`);
+    parts.push(`<text x="${colX.pred}" y="25" font-size="11" font-weight="700" fill="${c.text}">Pred.</text>`);
+
+    for (let i = 0; i < totalDays; i++) {
+      const d = new Date(minTs + i * dayMs);
+      const x = leftW + i * dayW;
+      const isWe = d.getDay() === 0 || d.getDay() === 6;
+      if (isWe) {
+        parts.push(`<rect x="${x}" y="0" width="${dayW}" height="${totalH}" fill="${c.weekend}"/>`);
+      }
+      parts.push(`<line x1="${x}" y1="0" x2="${x}" y2="${totalH}" stroke="${c.border}" stroke-width="0.6" stroke-dasharray="2,2"/>`);
+      parts.push(`<text x="${x + dayW / 2}" y="17" font-size="9.5" font-weight="700" text-anchor="middle" fill="${c.muted}">${dowLetters[d.getDay()]}</text>`);
+      parts.push(`<text x="${x + dayW / 2}" y="31" font-size="9.5" text-anchor="middle" fill="${c.muted}">${String(d.getDate()).padStart(2, '0')}</text>`);
+    }
+
+    rows.forEach((r, idx) => {
+      const y = headH + idx * rowH;
+      const textY = y + 19;
+      if (r.isSummary) {
+        parts.push(`<rect x="0" y="${y}" width="${totalW}" height="${rowH}" fill="${c.summaryBg}"/>`);
+      }
+      parts.push(`<line x1="0" y1="${y + rowH}" x2="${totalW}" y2="${y + rowH}" stroke="${c.border}" stroke-width="0.8"/>`);
+
+      const fw = r.isSummary ? '700' : '400';
+      const titleText = r.title || '';
+      const label = titleText.length > 32 ? titleText.slice(0, 31) + '…' : titleText;
+      const depRow = r.dependsOn ? rows.find(x => x.id === r.dependsOn) : null;
+      const startLabel = typeof formatShortBr === 'function' ? formatShortBr(r.startDate) : r.startDate;
+      const endLabel = typeof formatShortBr === 'function' ? formatShortBr(r.endDate) : r.endDate;
+
+      parts.push(`<text x="${colX.id}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${esc(r.wbs || idx + 1)}</text>`);
+      parts.push(`<text x="${r.isSummary ? colX.name : colX.name + 12}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${esc(label)}</text>`);
+      parts.push(`<text x="${colX.dur}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${r.duration ?? ''}d</text>`);
+      parts.push(`<text x="${colX.start}" y="${textY}" font-size="10.5" fill="${c.muted}">${esc(startLabel)}</text>`);
+      parts.push(`<text x="${colX.end}" y="${textY}" font-size="10.5" fill="${c.muted}">${esc(endLabel)}</text>`);
+      parts.push(`<text x="${colX.pred}" y="${textY}" font-size="10.5" fill="${c.muted}">${r.isSummary ? '—' : esc(depRow ? depRow.wbs : '')}</text>`);
+
+      if (r.startDate && r.endDate) {
+        const sIdx = Math.max(0, Math.round((parseDay(r.startDate) - minTs) / dayMs));
+        const span = Math.max(1, Math.round((parseDay(r.endDate) - parseDay(r.startDate)) / dayMs) + 1);
+        const bx = leftW + sIdx * dayW;
+        const bw = Math.max(10, span * dayW);
+
+        if (r.isSummary) {
+          parts.push(`<rect x="${bx}" y="${y + 11}" width="${bw}" height="6" rx="2" fill="${c.summaryBar}"/>`);
+          parts.push(`<polygon points="${bx},${y + 16} ${bx + 7},${y + 16} ${bx},${y + 22}" fill="${c.summaryBar}"/>`);
+          parts.push(`<polygon points="${bx + bw},${y + 16} ${bx + bw - 7},${y + 16} ${bx + bw},${y + 22}" fill="${c.summaryBar}"/>`);
+        } else {
+          const isCrit = criticalIds.has(r.id);
+          const pct = r.planned > 0 ? Math.min(100, Math.round((r.executed / r.planned) * 100)) : 0;
+          parts.push(`<rect x="${bx}" y="${y + 8}" width="${bw}" height="14" rx="4" fill="${isCrit ? c.criticalBar : c.normalBar}"/>`);
+          if (pct > 0) {
+            parts.push(`<rect x="${bx}" y="${y + 8}" width="${Math.round((bw * pct) / 100)}" height="14" rx="4" fill="${c.fill}"/>`);
+          }
+        }
+      }
+    });
+
+    rows.forEach((r, toIdx) => {
+      if (r.isSummary || !r.dependsOn) return;
+      const fromIdx = rowIndexById.get(r.dependsOn);
+      if (fromIdx === undefined) return;
+      const fromRow = rows[fromIdx];
+      if (!fromRow.endDate || !r.startDate) return;
+
+      const x1 = leftW + (Math.round((parseDay(fromRow.endDate) - minTs) / dayMs) + 1) * dayW;
+      const y1 = headH + fromIdx * rowH + rowH / 2;
+      const x2 = leftW + Math.round((parseDay(r.startDate) - minTs) / dayMs) * dayW;
+      const y2 = headH + toIdx * rowH + rowH / 2;
+      const midX = x1 + 6;
+      const elbowY = y2 > y1 ? y2 - 6 : y2 + 6;
+      const d = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${elbowY} L ${x2} ${elbowY} L ${x2} ${y2}`;
+      parts.push(`<path d="${d}" fill="none" stroke="${c.arrow}" stroke-width="1.3" marker-end="url(#arr)"/>`);
+    });
+
+    parts.push(`<line x1="${leftW}" y1="0" x2="${leftW}" y2="${totalH}" stroke="${c.border}" stroke-width="1.5"/>`);
+    parts.push(`<rect x="0.5" y="0.5" width="${totalW - 1}" height="${totalH - 1}" fill="none" stroke="${c.border}" stroke-width="1"/>`);
+    parts.push(`</svg>`);
+
+    const svgData = parts.join('');
     const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'gantt_demandas_cascata.svg';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     if (typeof SoundFX?.chime === 'function') SoundFX.chime();
     toast('Gráfico de Gantt exportado (.svg)!', 'success');
   }
