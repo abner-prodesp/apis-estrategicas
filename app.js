@@ -2824,83 +2824,9 @@ function getCardExecutedInSprint(card, sprintId) {
         : '<div class="radar-item">✅ Nenhum risco crítico identificado na Sprint ativa.</div>';
     }
 
-    if (typeof window.initExecutiveDevForecast === 'function') {
+   if (typeof window.initExecutiveDevForecast === 'function') {
       window.initExecutiveDevForecast();
     }
-  }
-
-    const devBars = $('#dev-load-bars');
-    if (devBars) {
-      devBars.innerHTML = devUsers.map(dev => {
-        const st = getUserCapacityStats(dev.id, sp.id);
-        const pct = st.capNet > 0 ? Math.min(120, Math.round((st.execTotal / st.capNet) * 100)) : 0;
-        const barCls = pct >= 100 ? 'danger' : pct >= 75 ? 'warn' : '';
-        return `
-          <div>
-            <div class="bar-row-top">
-              <span><strong>${dev.name}</strong> <span class="hint">(plan: ${st.plannedCards}h • rot: ${st.execRoutine}h)</span></span>
-              <span><strong>${st.execTotal}h</strong> / ${st.capNet}h (${pct}%)</span>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-fill ${barCls}" style="width:${Math.min(100, pct)}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    const stageBars = $('#stage-distribution-bars');
-    if (stageBars) {
-      const wf = getWorkflow();
-      const maxCol = Math.max(1, ...wf.map(col => cards.filter(c => c.status === col.id).length));
-      stageBars.innerHTML = wf.map(col => {
-        const count = cards.filter(c => c.status === col.id).length;
-        const pct = Math.round((count / maxCol) * 100);
-        return `
-          <div>
-            <div class="bar-row-top">
-              <span>${col.label}</span>
-              <strong>${count}</strong>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    const radarEl = $('#risk-radar-list');
-    if (radarEl) {
-      const risks = [];
-      cards.forEach(c => {
-        const pct = c.planned > 0 ? Math.round((c.executed / c.planned) * 100) : 0;
-        if (c.status === 'bloqueado') {
-          risks.push({ level: 'danger', text: `🔒 <strong>${c.dmd}</strong> (${c.title}) bloqueada: ${c.blockReason || c.blockType || 'Sem detalhe'}.` });
-        } else if (pct >= 75) {
-          risks.push({ level: pct >= 100 ? 'danger' : 'warn', text: `🔥 <strong>${c.dmd}</strong> (${c.title}) consumiu <strong>${pct}%</strong> (${c.executed}h / ${c.planned}h).` });
-        }
-        if (!c.sei) {
-          risks.push({ level: 'warn', text: `📄 <strong>${c.dmd}</strong> (${c.title}) está sem número de Processo SEI.` });
-        }
-      });
-
-      devUsers.forEach(dev => {
-        const st = getUserCapacityStats(dev.id, sp.id);
-        if (st.saldo < 0) {
-          risks.push({ level: 'danger', text: `⏱️ <strong>${dev.name}</strong> com saldo negativo de <strong>${st.saldo}h</strong> na ${sp.name}.` });
-        }
-      });
-
-      radarEl.innerHTML = risks.length
-        ? risks.map(r => `<div class="radar-item ${r.level}">${r.text}</div>`).join('')
-        : '<div class="radar-item">✅ Nenhum risco crítico identificado na Sprint ativa.</div>';
-    }
-
-    if (typeof window.initExecutiveDevForecast === 'function') {
-      window.initExecutiveDevForecast();
-    }
-  }
 
   function calculateDemandEstimate({ complexity = 'Média', devHours = 28 } = {}) {
     const active = getActiveBillingRates();
