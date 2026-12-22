@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'portal_operacoes_state_v2';
-  const SESSION_USER_KEY = 'portal_operacoes_logged_user_v2';
-  const THEME_STORAGE_KEY = 'portal_operacoes_theme_v2';
+  const STORAGE_KEY = 'apis_estrategicas_state_v1';
+  const SESSION_USER_KEY = 'apis_estrategicas_logged_user_v1';
+  const THEME_STORAGE_KEY = 'apis_estrategicas_theme_v1';
   const DEFAULT_FIREBASE_URL = 'https://planningpoker-e2caa-default-rtdb.firebaseio.com';
   const PRODUCTIVE_HOURS_PER_DAY = 6;
 
@@ -30,14 +30,7 @@
   };
 
   const DEFAULT_USERS = [
-    { id: 'u_abner', name: 'Abner Maciel', role: 'PM', email: 'abner.junior@prodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.PM] },
-    { id: 'u_susana', name: 'Susana Carvalho', role: 'LT', email: 'susana.carvalho@apoioprodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.LT] },
-    //{ id: 'u_diego', name: 'Diego Melo', role: 'REQ', email: 'diego.melo@prodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.REQ] },
-    { id: 'u_alan', name: 'Alan Raposo', role: 'DEV', email: 'alan.raposo@apoioprodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.DEV] },
-    { id: 'u_gabriel', name: 'Gabriel Sousa', role: 'DEV', email: 'gabriel.sousa@prodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.DEV] },
-    { id: 'u_guilherme', name: 'Guilherme Eubank', role: 'DEV', email: 'guilherme.eubank@apoioprodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.DEV] },
-    { id: 'u_paulo', name: 'Paulo Bernardino', role: 'DEV', email: 'paulo.bernardino@apoioprodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.DEV] },
-    { id: 'u_pretel', name: 'Tiago Pretel', role: 'STAKEHOLDER', email: 'tiago.pretel@prodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.STAKEHOLDER] }
+    { id: 'u_abner', name: 'Abner Maciel', role: 'PM', email: 'abner.junior@prodesp.sp.gov.br', pass: 'prodesp123', mustChangePassword: true, active: true, modules: [...ROLE_DEFAULT_MODULES.PM] }
   ];
 
   const DEFAULT_WORKFLOW = [
@@ -70,10 +63,10 @@
 
   const DEFAULT_SPRINTS = [
     {
-      id: 'sp_14',
-      name: 'Sprint 14',
-      startDate: '2026-11-30',
-      endDate: '2026-12-11',
+      id: 'sp_1',
+      name: 'Sprint 1',
+      startDate: '2026-12-21',
+      endDate: '2027-01-01',
       workDays: 10,
       baseHours: 60,
       status: 'liberada',
@@ -81,144 +74,7 @@
     }
   ];
 
-  const INITIAL_CARDS = [
-    {
-      id: 'c_101',
-      sprintId: 'sp_14',
-      dmd: 'DMND0003410 • STRY0040112',
-      storyId: 'STRY0040112',
-      title: 'CNPJ Alfanumérico — Validação e Máscara no Portal Operações',
-      assigneeId: 'u_alan',
-      sp: 8,
-      planned: 16,
-      originalPlanned: 16,
-      executed: 10,
-      rolloverPlanned: 0,
-      sei: 'SEI-140.00012450/2026-11',
-      gmud: '',
-      status: 'em_dev',
-      homolEvidence: null,
-      source: 'SPM',
-      reqDoc: {
-        title: 'Especificação Funcional CNPJ-A v2.docx',
-        url: 'https://prodespsp.sharepoint.com/sites/PortalOperacoes/Documentos/CNPJ-A.docx',
-        uploadedBy: 'Diego Melo',
-        uploadedAt: '30/11/2026 09:15'
-      },
-      createdAt: Date.now() - 86400000 * 3,
-      startedAt: '30/11/2026 10:00',
-      completedAt: null,
-      workLogs: [],
-      statusHistory: [
-        { date: '30/11/2026 09:30', from: 'A Fazer', to: 'Em Desenvolvimento', by: 'Alan Raposo (DEV)' }
-      ],
-      alertedLevels: [],
-      blockType: '',
-      blockReason: '',
-      prevStatus: ''
-    },
-    {
-      id: 'c_102',
-      sprintId: 'sp_14',
-      dmd: 'DMND0003425 • STRY0040155',
-      storyId: 'STRY0040155',
-      title: 'Integração PIX — Baixa Automática de Taxas de Licenciamento',
-      assigneeId: 'u_gabriel',
-      sp: 13,
-      planned: 26,
-      originalPlanned: 26,
-      executed: 20,
-      rolloverPlanned: 0,
-      sei: 'SEI-140.00012988/2026-44',
-      gmud: '',
-      status: 'em_homol',
-      homolEvidence: {
-        title: 'Evidências Homologação PIX.pdf',
-        url: 'https://prodespsp.sharepoint.com/sites/PortalOperacoes/Documentos/Evidencias_PIX.pdf',
-        uploadedBy: 'Gabriel Sousa',
-        uploadedAt: '01/12/2026 16:40'
-      },
-      source: 'SPM',
-      reqDoc: {
-        title: 'EF_Integracao_PIX_Portal.docx',
-        url: 'https://prodespsp.sharepoint.com/sites/PortalOperacoes/Documentos/EF_PIX.docx',
-        uploadedBy: 'Diego Melo',
-        uploadedAt: '28/11/2026 14:20'
-      },
-      createdAt: Date.now() - 86400000 * 5,
-      startedAt: '29/11/2026 08:30',
-      completedAt: null,
-      workLogs: [],
-      statusHistory: [
-        { date: '01/12/2026 16:40', from: 'Em Desenvolvimento', to: 'Em Homologação / QA', by: 'Gabriel Sousa (DEV)' }
-      ],
-      alertedLevels: [75],
-      blockType: '',
-      blockReason: '',
-      prevStatus: ''
-    },
-    {
-      id: 'c_103',
-      sprintId: 'sp_14',
-      dmd: 'DMND0003440 • STRY0040190',
-      storyId: 'STRY0040190',
-      title: 'Certidão de Propriedade de Veículo (Aluguel / Táxi)',
-      assigneeId: 'u_guilherme',
-      sp: 5,
-      planned: 10,
-      originalPlanned: 10,
-      executed: 10,
-      rolloverPlanned: 0,
-      sei: 'SEI-140.00013102/2026-09',
-      gmud: 'CHG0098412',
-      status: 'aguard_gmud',
-      homolEvidence: {
-        title: 'Aceite Detran-SP Certidão Táxi',
-        url: 'https://prodespsp.sharepoint.com/sites/PortalOperacoes/Documentos/Aceite_Certidao.pdf',
-        uploadedBy: 'Diego Melo',
-        uploadedAt: '01/12/2026 11:00'
-      },
-      source: 'SPM',
-      reqDoc: null,
-      createdAt: Date.now() - 86400000 * 6,
-      startedAt: '27/11/2026 09:00',
-      completedAt: null,
-      workLogs: [],
-      statusHistory: [],
-      alertedLevels: [75, 100],
-      blockType: '',
-      blockReason: '',
-      prevStatus: ''
-    },
-    {
-      id: 'c_104',
-      sprintId: null,
-      dmd: 'DMND0003488 • STRY0040220',
-      storyId: 'STRY0040220',
-      title: 'ATPV-e — Consulta Consolidada de Intenção de Venda',
-      assigneeId: 'UNASSIGNED',
-      sp: 8,
-      planned: 16,
-      originalPlanned: 16,
-      executed: 0,
-      rolloverPlanned: 0,
-      sei: '',
-      gmud: '',
-      status: 'backlog',
-      homolEvidence: null,
-      source: 'SPM',
-      reqDoc: null,
-      createdAt: Date.now() - 86400000 * 2,
-      startedAt: null,
-      completedAt: null,
-      workLogs: [],
-      statusHistory: [],
-      alertedLevels: [],
-      blockType: '',
-      blockReason: '',
-      prevStatus: ''
-    }
-  ];
+  const INITIAL_CARDS = [];
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -294,12 +150,8 @@
       : structuredClone(DEFAULT_WORKFLOW);
 
     const sprints = Array.isArray(base.sprints) && base.sprints.length
-  ? base.sprints.map(s => ({
-      ...s,
-      bh: s.bh && typeof s.bh === 'object' ? s.bh : {},
-      devContractHours: s.devContractHours && typeof s.devContractHours === 'object' ? s.devContractHours : {}
-    }))
-  : structuredClone(DEFAULT_SPRINTS);
+      ? base.sprints
+      : structuredClone(DEFAULT_SPRINTS);
 
     const activeSprintId = sprints.some(s => s.id === base.activeSprintId)
       ? base.activeSprintId
@@ -311,12 +163,6 @@
       cards: Array.isArray(base.cards) ? base.cards : structuredClone(INITIAL_CARDS),
       cascadeItems: Array.isArray(base.cascadeItems) ? base.cascadeItems : [],
       detailedLogs: base.detailedLogs && typeof base.detailedLogs === 'object' ? base.detailedLogs : {},
-      resourceContractHours: base.resourceContractHours && typeof base.resourceContractHours === 'object'
-  ? base.resourceContractHours
-  : {},
-      monthlyContractHours: base.monthlyContractHours && typeof base.monthlyContractHours === 'object'
-  ? base.monthlyContractHours
-  : {},
       workflow,
       users,
       billingManualRows: Array.isArray(base.billingManualRows) ? base.billingManualRows : [],
@@ -325,6 +171,9 @@
         operators: Array.isArray(base.billingPermissions?.operators) ? base.billingPermissions.operators : ['u_susana'],
         manualCreators: Array.isArray(base.billingPermissions?.manualCreators) ? base.billingPermissions.manualCreators : ['u_susana']
       },
+      resourceContractHours: base.resourceContractHours && typeof base.resourceContractHours === 'object'
+        ? base.resourceContractHours
+        : {},
       notifications: Array.isArray(base.notifications) ? base.notifications : [],
       config: {
         teamsUrl: base.config?.teamsUrl || '',
@@ -356,12 +205,8 @@
   let state = loadState();
 
   function getFirebaseBaseUrl() {
-    let raw = (state.config?.firebaseJson || DEFAULT_FIREBASE_URL).trim();
+    const raw = (state.config?.firebaseJson || DEFAULT_FIREBASE_URL).trim();
     if (!raw) return '';
-    if (raw.includes('portal-operacoes-prodesp')) {
-      raw = DEFAULT_FIREBASE_URL;
-      if (state.config) state.config.firebaseJson = DEFAULT_FIREBASE_URL;
-    }
     return raw.replace(/\/+$/, '').replace(/\.json$/, '');
   }
 
@@ -392,27 +237,26 @@
         billingPermissions: state.billingPermissions,
         notifications: state.notifications,
         config: state.config,
-       resourceContractHours: state.resourceContractHours || {},
-        monthlyContractHours: state.monthlyContractHours || {}
+        resourceContractHours: state.resourceContractHours || {}
       };
       const sig = JSON.stringify(payload);
       lastRemoteSignature = sig;
+
+      // Trava para não sobrescrever se o servidor já estiver em Sprint mais nova
       const currentSprintNum = Number(String(state.activeSprintId || '').replace(/\D+/g, '')) || 0;
-    try {
-      const checkRes = await fetch(`${base}/portal_operacoes_state.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (checkRes.ok) {
-        const remoteNow = await checkRes.json();
-        const remoteSprintNum = Number(String(remoteNow?.activeSprintId || '').replace(/\D+/g, '')) || 0;
-        if (remoteSprintNum > currentSprintNum && currentSprintNum > 0) {
-          console.warn('PUT bloqueado: servidor já está em Sprint mais nova:', remoteNow.activeSprintId);
-          await pullFirebaseState();
-          return;
+      try {
+        const checkRes = await fetch(`${base}/apis_estrategicas_state.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (checkRes.ok) {
+          const remoteNow = await checkRes.json();
+          const remoteSprintNum = Number(String(remoteNow?.activeSprintId || '').replace(/\D+/g, '')) || 0;
+          if (remoteSprintNum > currentSprintNum && currentSprintNum > 0) {
+            await pullFirebaseState();
+            return;
+          }
         }
-      }
-    } catch (_) {
-      // Se falhar a checagem prévia, não bloqueia o fluxo normal
-    }
-      const res = await fetch(`${base}/portal_operacoes_state.json`, {
+      } catch (_) {}
+
+      const res = await fetch(`${base}/apis_estrategicas_state.json`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: sig
@@ -426,7 +270,7 @@
   function getPokerInboxEndpoint() {
     const base = getFirebaseBaseUrl();
     if (!base) return '';
-    return `${base}/portal_operacoes/poker_inbox.json`;
+    return `${base}/apis_estrategicas/poker_inbox.json`;
   }
 
   function mapPokerItemToBacklogCard(rawItem, index = 0) {
@@ -587,7 +431,7 @@
     const base = getFirebaseBaseUrl();
     if (!base) return;
     try {
-      const res = await fetch(`${base}/portal_operacoes_state.json?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`${base}/apis_estrategicas_state.json?t=${Date.now()}`, { cache: 'no-store' });
       if (res.status === 404) {
         setSyncIndicator(true, 'Online (Inicializando...)');
         await pushFirebaseState();
@@ -618,33 +462,18 @@
         billingPermissions: remote.billingPermissions,
         notifications: remote.notifications,
         config: remote.config,
-        resourceContractHours: remote.resourceContractHours || {},
-        monthlyContractHours: remote.monthlyContractHours || {}
+        resourceContractHours: remote.resourceContractHours || {}
       };
       const sig = JSON.stringify(remoteComparable);
-      if (sig) {
+      if (sig && sig !== lastRemoteSignature) {
+        lastRemoteSignature = sig;
         const mergedCfg = {
           ...remote.config,
           firebaseJson: state.config.firebaseJson || remote.config?.firebaseJson || DEFAULT_FIREBASE_URL
         };
-        const previousSprintId = state.activeSprintId;
         state = normalizeStateSchema({ ...remote, config: mergedCfg });
-
-        const remoteSprintId = remote.activeSprintId;
-        const hasRemoteSprint = Boolean(remoteSprintId && state.sprints.some(s => s.id === remoteSprintId));
-        if (hasRemoteSprint) {
-          state.activeSprintId = remoteSprintId;
-        }
-
-        const sprintChanged = hasRemoteSprint && previousSprintId !== state.activeSprintId;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-        if (sig !== lastRemoteSignature || sprintChanged) {
-          lastRemoteSignature = sig;
-          const spSel = $('#sprint-select');
-          if (spSel) spSel.value = state.activeSprintId;
-          if (currentUserId) renderAll();
-        }
+        if (currentUserId) renderAll();
       }
       await pullPlanningPokerInbox({ clearAfterImport: true, silent: false });
     } catch (e) {
@@ -749,42 +578,18 @@
   function getSprint(id = state.activeSprintId) {
     return state.sprints.find(s => s.id === id) || state.sprints[0];
   }
-function countSprintWorkDays(startIso, endIso) {
-    if (!startIso || !endIso || !startIso.includes('-') || !endIso.includes('-')) return null;
-    const [sy, sm, sd] = startIso.split('-').map(Number);
-    const [ey, em, ed] = endIso.split('-').map(Number);
-    const cur = new Date(sy, sm - 1, sd, 12, 0, 0);
-    const end = new Date(ey, em - 1, ed, 12, 0, 0);
-    if (Number.isNaN(cur.getTime()) || Number.isNaN(end.getTime()) || end < cur) return null;
 
-    let days = 0;
-    while (cur <= end) {
-      if (!isNonWorkingDay(cur)) days += 1;
-      cur.setDate(cur.getDate() + 1);
+  function getSprintBaseHours(sp = getSprint()) {
+    if (!sp) return 10 * PRODUCTIVE_HOURS_PER_DAY;
+    const days = sp.workDays || 10;
+    const defaultPerDev = days * PRODUCTIVE_HOURS_PER_DAY;
+    if (typeof sp.baseHours === 'number' && sp.baseHours > 0) {
+      if (sp.baseHours > days * 8) {
+        return defaultPerDev;
+      }
+      return sp.baseHours;
     }
-    return days;
-  }
-
-  function computeSprintScheduleCapacity(sp = getSprint()) {
-    if (!sp) {
-      return { workDays: 10, baseHours: 10 * PRODUCTIVE_HOURS_PER_DAY };
-    }
-    const countedDays = countSprintWorkDays(sp.startDate, sp.endDate);
-    const workDays = (typeof countedDays === 'number' && countedDays > 0)
-      ? countedDays
-      : Math.max(1, parseInt(sp.workDays, 10) || 10);
-
-    const computedBase = +(workDays * PRODUCTIVE_HOURS_PER_DAY).toFixed(1);
-    const hasManualOverride = typeof sp.baseHoursManual === 'number' && sp.baseHoursManual > 0;
-    const baseHours = hasManualOverride
-      ? +sp.baseHoursManual.toFixed(1)
-      : (typeof sp.baseHours === 'number' && sp.baseHours > 0 ? +sp.baseHours.toFixed(1) : computedBase);
-
-    return { workDays, computedBase, baseHours };
-  }
-
-function getSprintBaseHours(sp = getSprint()) {
-    return computeSprintScheduleCapacity(sp).baseHours;
+    return defaultPerDev;
   }
 
   function getSprintCards(sprintId = state.activeSprintId) {
@@ -799,13 +604,11 @@ function getSprintBaseHours(sp = getSprint()) {
     if (!state.detailedLogs[sprintId]) state.detailedLogs[sprintId] = [];
     return state.detailedLogs[sprintId];
   }
-
-  function getUserRoutineHours(userId, sprintId = state.activeSprintId) {
+function getUserRoutineHours(userId, sprintId = state.activeSprintId) {
     return getSprintDetailedLogs(sprintId)
       .filter(l => l.userId === userId && l.type === 'ROTINA')
       .reduce((acc, l) => acc + (parseFloat(l.hours) || 0), 0);
   }
-
   const BR_SP_HOLIDAYS = new Set([
     '2026-12-25',
     '2027-01-01'
@@ -824,78 +627,19 @@ function getSprintBaseHours(sp = getSprint()) {
       : {};
     return state.resourceContractHours;
   }
-function countMonthWorkDays(yearMonth) {
-    if (!yearMonth || !/^\d{4}-\d{2}$/.test(yearMonth)) return 0;
-    const [y, m] = yearMonth.split('-').map(Number);
-    const cur = new Date(y, m - 1, 1, 12, 0, 0);
-    const end = new Date(y, m, 0, 12, 0, 0);
-    let days = 0;
-    while (cur <= end) {
-      if (!isNonWorkingDay(cur)) days += 1;
-      cur.setDate(cur.getDate() + 1);
-    }
-    return days;
-  }
 
-  function getSprintMonthlyProratedHours(userId, sp, monthlyMap) {
-    if (!sp?.startDate || !sp?.endDate || !monthlyMap) return null;
-    const [sy, sm, sd] = sp.startDate.split('-').map(Number);
-    const [ey, em, ed] = sp.endDate.split('-').map(Number);
-    const cur = new Date(sy, sm - 1, sd, 12, 0, 0);
-    const end = new Date(ey, em - 1, ed, 12, 0, 0);
-    if (Number.isNaN(cur.getTime()) || Number.isNaN(end.getTime()) || end < cur) return null;
-
-    const sprintWorkDaysByMonth = new Map();
-    while (cur <= end) {
-      if (!isNonWorkingDay(cur)) {
-        const ym = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`;
-        sprintWorkDaysByMonth.set(ym, (sprintWorkDaysByMonth.get(ym) || 0) + 1);
-      }
-      cur.setDate(cur.getDate() + 1);
-    }
-
-    let totalProrated = 0;
-    let matchedAny = false;
-
-    for (const [ym, sprintDays] of sprintWorkDaysByMonth.entries()) {
-      const monthHours = parseFloat(monthlyMap[ym]);
-      if (!Number.isFinite(monthHours) || monthHours < 0) continue;
-      const monthWorkDays = countMonthWorkDays(ym);
-      if (monthWorkDays <= 0) continue;
-      matchedAny = true;
-      totalProrated += monthHours * (sprintDays / monthWorkDays);
-    }
-
-    return matchedAny ? +totalProrated.toFixed(1) : null;
-  }
   function getResourceContractHours(userId, sp = getSprint()) {
-    const sprintBase = getSprintBaseHours(sp);
-    const hasExplicitOverride =
-      !!sp?.hasDevContractOverride?.[userId] &&
-      typeof sp?.devContractHours?.[userId] === 'number' &&
-      Number.isFinite(sp.devContractHours[userId]) &&
-      sp.devContractHours[userId] >= 0;
-
-    if (hasExplicitOverride) {
-      return +sp.devContractHours[userId].toFixed(1);
+    const sprintOverride = sp?.devContractHours?.[userId];
+    if (typeof sprintOverride === 'number' && Number.isFinite(sprintOverride) && sprintOverride >= 0) {
+      return +sprintOverride.toFixed(1);
     }
-
-    const monthlyMap = state.monthlyContractHours?.[userId];
-    const hasMonthlyEntries =
-      !!monthlyMap &&
-      typeof monthlyMap === 'object' &&
-      Object.values(monthlyMap).some(v => typeof v === 'number' && Number.isFinite(v) && v >= 0);
-
-    if (hasMonthlyEntries && sp?.startDate && sp?.endDate && typeof getSprintMonthlyProratedHours === 'function') {
-      const prorated = getSprintMonthlyProratedHours(userId, sp, monthlyMap);
-      if (typeof prorated === 'number' && Number.isFinite(prorated) && prorated > 0) {
-        const capped = Math.min(sprintBase, +prorated.toFixed(1));
-        return +capped.toFixed(1);
-      }
+    const globalVal = ensureResourceContractHours()[userId];
+    if (typeof globalVal === 'number' && Number.isFinite(globalVal) && globalVal >= 0) {
+      return +globalVal.toFixed(1);
     }
-
-    return sprintBase;
+    return getSprintBaseHours(sp);
   }
+
   function setResourceContractHours(userId, hours, { sprintId = null } = {}) {
     const val = Math.max(0, parseFloat(hours) || 0);
     if (sprintId) {
@@ -909,8 +653,7 @@ function countMonthWorkDays(yearMonth) {
     }
     saveState();
   }
-
-  function getCardExecutedInSprint(card, sprintId) {
+function getCardExecutedInSprint(card, sprintId) {
     const logs = Array.isArray(state.detailedLogs?.[sprintId]) ? state.detailedLogs[sprintId] : [];
     const fromLogs = logs
       .filter(l => l.type === 'DEMANDA' && l.cardId === card.id)
@@ -922,7 +665,6 @@ function countMonthWorkDays(yearMonth) {
     }
     return 0;
   }
-
   function getUserCapacityStats(userId, sprintId = state.activeSprintId) {
     const sp = getSprint(sprintId);
     const baseHours = getResourceContractHours(userId, sp);
@@ -930,27 +672,14 @@ function countMonthWorkDays(yearMonth) {
     const capNet = Math.max(0, +(baseHours - bh * PRODUCTIVE_HOURS_PER_DAY).toFixed(1));
 
     const initialExcludedStatuses = new Set(['backlog', 'afazer', 'pronto_para_dev']);
-    const sprintCards = getSprintCards(sprintId);
-    const sprintLogs = Array.isArray(state.detailedLogs?.[sprintId]) ? state.detailedLogs[sprintId] : [];
-
-    const userCards = sprintCards.filter(c => {
+    const userCards = getSprintCards(sprintId).filter(c => {
       if (c.assigneeId !== userId) return false;
       if (initialExcludedStatuses.has(c.status)) return false;
 
-      const execInSprint = getCardExecutedInSprint(c, sprintId);
-      if (c.status === 'cancelado') return execInSprint > 0;
+      const hasExecuted = (parseFloat(c.executed) || 0) > 0 || (parseFloat(c.initialExecuted) || 0) > 0;
+      if (c.status === 'cancelado') return hasExecuted;
       return true;
     });
-
-    const loggedCardIds = new Set(
-      sprintLogs
-        .filter(l => l.type === 'DEMANDA' && l.userId === userId && l.cardId)
-        .map(l => l.cardId)
-    );
-
-    const extraLoggedCards = (state.cards || []).filter(c =>
-      loggedCardIds.has(c.id) && !userCards.some(uc => uc.id === c.id)
-    );
 
     const cas = getCascadeSprintHoursForUser(userId, sprintId);
     const execRoutine = +getUserRoutineHours(userId, sprintId).toFixed(1);
@@ -961,17 +690,9 @@ function countMonthWorkDays(yearMonth) {
     let runningLoad = execCards + pendCards + execRoutine;
     let overflowExcess = 0;
 
-    extraLoggedCards.forEach(c => {
-      const logHours = sprintLogs
-        .filter(l => l.type === 'DEMANDA' && l.userId === userId && l.cardId === c.id)
-        .reduce((acc, l) => acc + (parseFloat(l.hours) || 0), 0);
-      execCards += logHours;
-      runningLoad += logHours;
-    });
-
     userCards.forEach(c => {
       const p = Math.max(0, parseFloat(c.planned) || 0);
-      const ex = getCardExecutedInSprint(c, sprintId);
+      const ex = Math.max(0, parseFloat(c.executed) || 0);
       const isCancelled = c.status === 'cancelado';
       const isCompleted = c.status === 'concluido';
 
@@ -1127,7 +848,7 @@ function countMonthWorkDays(yearMonth) {
   }
 
   function applySavedTheme() {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
     document.body.classList.toggle('light-mode', saved === 'light');
     const btn = $('#btn-theme-toggle');
     if (btn) btn.textContent = saved === 'light' ? '🌙 Dark' : '☀️ Light';
@@ -1408,6 +1129,7 @@ function countMonthWorkDays(yearMonth) {
         toast(`Senha de ${targetUser.name} resetada para prodesp123.`, 'info');
         renderUserManagementSection();
       });
+
       tr.querySelector('.um-toggle-active')?.addEventListener('click', () => {
         targetUser.active = targetUser.active === false;
         saveState();
@@ -1417,118 +1139,7 @@ function countMonthWorkDays(yearMonth) {
       });
     });
   }
-function renderMonthlyContractHoursSection() {
-    const box = $('#monthly-contract-hours-box');
-    if (!box) return;
-    if (!isPM()) {
-      box.classList.add('hidden');
-      return;
-    }
-    box.classList.remove('hidden');
 
-    state.monthlyContractHours = state.monthlyContractHours && typeof state.monthlyContractHours === 'object'
-      ? state.monthlyContractHours
-      : {};
-
-    const users = getUsers().filter(u => u.active !== false && ['DEV', 'LT', 'QA', 'REQ'].includes(u.role));
-    const defaultYm = (getSprint()?.startDate || getTodayIsoLocal()).slice(0, 7);
-
-    const rows = [];
-    Object.entries(state.monthlyContractHours).forEach(([uid, map]) => {
-      if (!map || typeof map !== 'object') return;
-      const u = getUsers().find(x => x.id === uid);
-      Object.entries(map).forEach(([ym, hrs]) => {
-        if (typeof hrs === 'number' && Number.isFinite(hrs) && hrs >= 0) {
-          rows.push({ uid, name: u ? u.name : uid, role: u?.role || '—', ym, hrs });
-        }
-      });
-    });
-    rows.sort((a, b) => b.ym.localeCompare(a.ym) || a.name.localeCompare(b.name));
-
-    box.innerHTML = `
-      <div style="margin-bottom:12px;">
-        <h3>⏱️ Carga Mensal por Colaborador (Parcialidade / Ex.: 40h)</h3>
-        <p class="hint">Define o teto mensal (YYYY-MM) para rateio automático nas Sprints e Cascata, sem mexer na coluna BASE da tabela.</p>
-      </div>
-
-      <form id="form-monthly-contract-hours" class="glass" style="padding:14px;margin-bottom:14px;">
-        <div class="grid-3">
-          <div class="form-group">
-            <label>Colaborador *</label>
-            <select id="mch-user" class="select-dark">
-              ${users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Mês (YYYY-MM) *</label>
-            <input type="month" id="mch-ym" class="input-dark" value="${defaultYm}" required />
-          </div>
-          <div class="form-group">
-            <label>Horas no Mês *</label>
-            <input type="number" id="mch-hours" class="input-dark" min="0" step="0.5" placeholder="Ex: 40" required />
-          </div>
-        </div>
-        <button type="submit" class="btn-primary">Salvar Carga Mensal</button>
-      </form>
-
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Colaborador</th>
-              <th>Mês</th>
-              <th>Horas/Mês</th>
-              <th>Ação</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.length ? rows.map(r => `
-              <tr data-uid="${r.uid}" data-ym="${r.ym}">
-                <td><strong>${r.name}</strong> <span class="hint">(${r.role})</span></td>
-                <td>${r.ym}</td>
-                <td><strong>${r.hrs}h</strong></td>
-                <td><button type="button" class="btn-danger mch-del" style="padding:4px 8px;font-size:11px;">Remover</button></td>
-              </tr>
-            `).join('') : '<tr><td colspan="4" class="hint">Nenhuma parcialidade mensal cadastrada (todos usam a base da Sprint).</td></tr>'}
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    $('#form-monthly-contract-hours')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const uid = $('#mch-user')?.value;
-      const ym = $('#mch-ym')?.value;
-      const hrs = parseFloat($('#mch-hours')?.value);
-      if (!uid || !ym || !Number.isFinite(hrs) || hrs < 0) {
-        SoundFX.denied();
-        return toast('Informe colaborador, mês e horas válidas.', 'error');
-      }
-      state.monthlyContractHours[uid] = state.monthlyContractHours[uid] || {};
-      state.monthlyContractHours[uid][ym] = +hrs.toFixed(1);
-      saveState();
-      SoundFX.chime();
-      toast(`Carga mensal de ${hrs}h salva para ${ym}.`, 'success');
-      renderAll();
-    });
-
-    box.querySelectorAll('.mch-del').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tr = btn.closest('tr');
-        const uid = tr?.dataset.uid;
-        const ym = tr?.dataset.ym;
-        if (!uid || !ym || !state.monthlyContractHours[uid]) return;
-        delete state.monthlyContractHours[uid][ym];
-        if (!Object.keys(state.monthlyContractHours[uid]).length) {
-          delete state.monthlyContractHours[uid];
-        }
-        saveState();
-        SoundFX.drop();
-        toast(`Parcialidade de ${ym} removida.`, 'info');
-        renderAll();
-      });
-    });
-  }
   function resetDemoDataForProduction() {
     if (!isPM()) return toast('Apenas o PM pode zerar os dados.', 'error');
     if (!confirm('ATENÇÃO: Isso limpará os cards de demonstração, apontamentos e notificações, mantendo os usuários e a estrutura da Sprint. Continuar?')) return;
@@ -2963,15 +2574,16 @@ function renderMonthlyContractHoursSection() {
         <tr>
           <td><strong>${dev.name}</strong> <span class="hint">(${dev.role})</span></td>
           <td>
-            <input type="number" step="0.5" min="0" class="input-dark base-hours-input"
-              data-uid="${dev.id}" value="${st.baseHours}" style="width:76px;text-align:center;"
-              title="Horas base de alocação deste dev nesta Sprint"
+            <input type="number" step="1" min="0"
+              class="input-dark dev-contract-input" data-uid="${dev.id}"
+              value="${st.baseHours}" style="width:76px;text-align:center;"
               ${!canEditBh ? 'disabled' : ''} />
           </td>
           <td>
-            <input type="number" step="0.5" min="0" class="input-dark bh-input"
-              data-uid="${dev.id}" value="${st.bh}" style="width:76px;text-align:center;"
-              ${!canEditBh ? 'disabled' : ''} />
+            <input type="number" step="0.5" min="0" max="${Math.max(1, Math.floor(st.baseHours / PRODUCTIVE_HOURS_PER_DAY))}"
+              class="input-dark bh-input" data-uid="${dev.id}" value="${st.bh}"
+              style="width:76px;text-align:center;" ${!canEditBh ? 'disabled' : ''} />
+            <span class="hint">dias</span>
           </td>
           <td><strong>${st.capNet}h</strong></td>
           <td>${st.plannedCards}h</td>
@@ -2983,28 +2595,15 @@ function renderMonthlyContractHoursSection() {
       `;
     }).join('');
 
-    tbody.querySelectorAll('.base-hours-input').forEach(inp => {
+    tbody.querySelectorAll('.dev-contract-input').forEach(inp => {
       inp.addEventListener('change', () => {
         if (!canEditBh) return;
         const uid = inp.dataset.uid;
-        sp.devContractHours = sp.devContractHours || {};
-        sp.hasDevContractOverride = sp.hasDevContractOverride || {};
-
-        if (inp.value === '') {
-          delete sp.devContractHours[uid];
-          delete sp.hasDevContractOverride[uid];
-        } else {
-          const val = Math.max(0, +(parseFloat(inp.value) || 0).toFixed(1));
-          inp.value = val;
-          sp.devContractHours[uid] = val;
-          sp.hasDevContractOverride[uid] = true;
-        }
-
-        saveState();
+        const val = Math.max(0, parseFloat(inp.value) || 0);
+        inp.value = val;
+        setResourceContractHours(uid, val, { sprintId: sp.id });
         SoundFX.drop();
-        renderCapacity();
-        renderDashboard();
-        renderBoard();
+        renderAll();
       });
     });
 
@@ -3066,14 +2665,8 @@ function renderMonthlyContractHoursSection() {
       SoundFX.denied();
       return toast('Informe um valor válido de horas base por recurso para a Sprint.', 'error');
     }
-    const nextBase = +val.toFixed(1);
-    const changed = sp.baseHours !== nextBase;
-    sp.baseHours = nextBase;
-    sp.baseHoursManual = nextBase;
+    sp.baseHours = +val.toFixed(1);
     sp.workDays = Math.max(1, Math.round(sp.baseHours / PRODUCTIVE_HOURS_PER_DAY));
-    if (changed) {
-      sp.hasDevContractOverride = {};
-    }
     saveState();
     SoundFX.chime();
     toast(`Horas base por recurso da ${sp.name} atualizadas para ${sp.baseHours}h (${sp.workDays} dias × ${PRODUCTIVE_HOURS_PER_DAY}h/dia).`, 'success');
@@ -3115,14 +2708,21 @@ function renderMonthlyContractHoursSection() {
     const devUsers = getDevUsers();
 
     const totalSp = cards.reduce((a, c) => a + (parseFloat(c.sp) || 0), 0);
-    const totalPlanned = cards.reduce((a, c) => a + (parseFloat(c.planned) || 0), 0);
+    const totalPlannedCards = cards.reduce((a, c) => a + (parseFloat(c.planned) || 0), 0);
     const totalExecCards = cards.reduce((a, c) => a + getCardExecutedInSprint(c, sp.id), 0);
     const totalExecRoutine = devUsers.reduce((a, d) => a + getUserRoutineHours(d.id, sp.id), 0);
-    const totalExec = +(totalExecCards + totalExecRoutine).toFixed(1);
-    const capTotal = devUsers.reduce((a, d) => a + getUserCapacityStats(d.id, sp.id).capNet, 0);
+    const totalCascadePlan = devUsers.reduce((a, d) => a + getCascadeSprintHoursForUser(d.id, sp.id).planned, 0);
+    const totalCascadeExec = devUsers.reduce((a, d) => a + getCascadeSprintHoursForUser(d.id, sp.id).executed, 0);
+
+    const totalPlanned = +(totalPlannedCards + totalCascadePlan).toFixed(1);
+    const totalExec = +(totalExecCards + totalCascadeExec + totalExecRoutine).toFixed(1);
+    const capTotal = +devUsers.reduce((a, d) => a + getUserCapacityStats(d.id, sp.id).capNet, 0).toFixed(1);
     const saldoTotal = +(capTotal - totalExec).toFixed(1);
     const blockedCount = cards.filter(c => c.status === 'bloqueado').length;
-    const critCount = cards.filter(c => c.planned > 0 && (c.executed / c.planned) >= 0.75).length;
+    const critCount = cards.filter(c => {
+      const ex = getCardExecutedInSprint(c, sp.id);
+      return c.planned > 0 && (ex / c.planned) >= 0.75;
+    }).length;
 
     const kpiGrid = $('#kpi-grid');
     if (kpiGrid) {
@@ -3135,12 +2735,12 @@ function renderMonthlyContractHoursSection() {
         <div class="kpi-card glass">
           <span>PLANEJADO VS EXECUTADO</span>
           <strong class="neon-purple">${totalExec}h</strong>
-          <small>${totalExecCards}h demandas + ${totalExecRoutine}h rotina (plan: ${totalPlanned}h)</small>
+          <small>${totalExecCards}h ágil + ${totalCascadeExec}h cascata + ${totalExecRoutine}h rotina (plan: ${totalPlanned}h)</small>
         </div>
         <div class="kpi-card glass">
           <span>CAPACIDADE LÍQUIDA</span>
           <strong class="neon-emerald">${capTotal}h</strong>
-          <small>Base ${sp.name} (${getSprintBaseHours(sp)}h/dev • ${devUsers.length} devs)</small>
+          <small>Soma individual (${devUsers.length} devs • ref: ${getSprintBaseHours(sp)}h)</small>
         </div>
         <div class="kpi-card glass">
           <span>SALDO DE HORAS</span>
@@ -3154,6 +2754,80 @@ function renderMonthlyContractHoursSection() {
         </div>
       `;
     }
+
+    const devBars = $('#dev-load-bars');
+    if (devBars) {
+      devBars.innerHTML = devUsers.map(dev => {
+        const st = getUserCapacityStats(dev.id, sp.id);
+        const pct = st.capNet > 0 ? Math.min(120, Math.round((st.execTotal / st.capNet) * 100)) : 0;
+        const barCls = pct >= 100 ? 'danger' : pct >= 75 ? 'warn' : '';
+        return `
+          <div>
+            <div class="bar-row-top">
+              <span><strong>${dev.name}</strong> <span class="hint">(base: ${st.baseHours}h • plan: ${st.plannedCards}h • rot: ${st.execRoutine}h)</span></span>
+              <span><strong>${st.execTotal}h</strong> / ${st.capNet}h (${pct}%)</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill ${barCls}" style="width:${Math.min(100, pct)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const stageBars = $('#stage-distribution-bars');
+    if (stageBars) {
+      const wf = getWorkflow();
+      const maxCol = Math.max(1, ...wf.map(col => cards.filter(c => c.status === col.id).length));
+      stageBars.innerHTML = wf.map(col => {
+        const count = cards.filter(c => c.status === col.id).length;
+        const pct = Math.round((count / maxCol) * 100);
+        return `
+          <div>
+            <div class="bar-row-top">
+              <span>${col.label}</span>
+              <strong>${count}</strong>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const radarEl = $('#risk-radar-list');
+    if (radarEl) {
+      const risks = [];
+      cards.forEach(c => {
+        const ex = getCardExecutedInSprint(c, sp.id);
+        const pct = c.planned > 0 ? Math.round((ex / c.planned) * 100) : 0;
+        if (c.status === 'bloqueado') {
+          risks.push({ level: 'danger', text: `🔒 <strong>${c.dmd}</strong> (${c.title}) bloqueada: ${c.blockReason || c.blockType || 'Sem detalhe'}.` });
+        } else if (pct >= 75) {
+          risks.push({ level: pct >= 100 ? 'danger' : 'warn', text: `🔥 <strong>${c.dmd}</strong> (${c.title}) consumiu <strong>${pct}%</strong> (${ex}h / ${c.planned}h).` });
+        }
+        if (!c.sei) {
+          risks.push({ level: 'warn', text: `📄 <strong>${c.dmd}</strong> (${c.title}) está sem número de Processo SEI.` });
+        }
+      });
+
+      devUsers.forEach(dev => {
+        const st = getUserCapacityStats(dev.id, sp.id);
+        if (st.saldo < 0) {
+          risks.push({ level: 'danger', text: `⏱️ <strong>${dev.name}</strong> com saldo negativo de <strong>${st.saldo}h</strong> na ${sp.name}.` });
+        }
+      });
+
+      radarEl.innerHTML = risks.length
+        ? risks.map(r => `<div class="radar-item ${r.level}">${r.text}</div>`).join('')
+        : '<div class="radar-item">✅ Nenhum risco crítico identificado na Sprint ativa.</div>';
+    }
+
+    if (typeof window.initExecutiveDevForecast === 'function') {
+      window.initExecutiveDevForecast();
+    }
+  }
 
     const devBars = $('#dev-load-bars');
     if (devBars) {
@@ -4590,17 +4264,17 @@ function renderMonthlyContractHoursSection() {
     $('#cascade-filter-dev')?.addEventListener('change', renderCascadeModule);
     $('#cascade-filter-phase')?.addEventListener('change', renderCascadeModule);
   $('#cas-assignee')?.addEventListener('change', () => {
-    renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
-  });
-  $('#cas-sprint')?.addEventListener('change', (e) => {
-    renderCascadeResourceHint(e.target.value || state.activeSprintId);
-  });
-  $('#cas-planned')?.addEventListener('input', () => {
-    renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
-  });
-  $('#cas-executed')?.addEventListener('input', () => {
-    renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
-  });
+      renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
+    });
+    $('#cas-sprint')?.addEventListener('change', (e) => {
+      renderCascadeResourceHint(e.target.value || state.activeSprintId);
+    });
+    $('#cas-planned')?.addEventListener('input', () => {
+      renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
+    });
+    $('#cas-executed')?.addEventListener('input', () => {
+      renderCascadeResourceHint($('#cas-sprint')?.value || state.activeSprintId);
+    });
   }
 
   function initSingleFloatingHorizontalScrollbar() {
@@ -4794,40 +4468,40 @@ function renderMonthlyContractHoursSection() {
       }));
   }
 function getCascadeResourcePool(sprintId = state.activeSprintId) {
-  const rolesAllowed = new Set(['DEV', 'LT', 'QA', 'REQ']);
-  return getUsers()
-    .filter(u => u.active !== false && rolesAllowed.has(u.role))
-    .map(u => {
-      const av = getUnifiedResourceAvailability(u.id, sprintId);
-      return { id: u.id, name: u.name, role: u.role, ...av };
-    })
-    .sort((a, b) => b.availableHours - a.availableHours || a.name.localeCompare(b.name));
-}
+    const rolesAllowed = new Set(['DEV', 'LT', 'QA', 'REQ']);
+    return getUsers()
+      .filter(u => u.active !== false && rolesAllowed.has(u.role))
+      .map(u => {
+        const av = getUnifiedResourceAvailability(u.id, sprintId);
+        return { id: u.id, name: u.name, role: u.role, ...av };
+      })
+      .sort((a, b) => b.availableHours - a.availableHours || a.name.localeCompare(b.name));
+  }
 
-function renderCascadeResourceHint(sprintId = state.activeSprintId) {
-  const devSel = $('#cas-assignee');
-  if (!devSel) return;
-  let hintEl = document.getElementById('cas-assignee-pool-hint');
-  if (!hintEl) {
-    hintEl = document.createElement('small');
-    hintEl.id = 'cas-assignee-pool-hint';
-    hintEl.className = 'hint';
-    hintEl.style.cssText = 'display:block;margin-top:4px;';
-    devSel.insertAdjacentElement('afterend', hintEl);
+  function renderCascadeResourceHint(sprintId = state.activeSprintId) {
+    const devSel = $('#cas-assignee');
+    if (!devSel) return;
+    let hintEl = document.getElementById('cas-assignee-pool-hint');
+    if (!hintEl) {
+      hintEl = document.createElement('small');
+      hintEl.id = 'cas-assignee-pool-hint';
+      hintEl.className = 'hint';
+      hintEl.style.cssText = 'display:block;margin-top:4px;';
+      devSel.insertAdjacentElement('afterend', hintEl);
+    }
+    const chosen = getCascadeResourcePool(sprintId).find(r => r.id === devSel.value);
+    if (!chosen) {
+      hintEl.textContent = 'Selecione um recurso para ver perfil e saldo disponível.';
+      hintEl.style.color = '';
+      return;
+    }
+    const plannedCas = Math.max(0, parseFloat($('#cas-planned')?.value) || 0);
+    const afterLoad = +(chosen.availableHours - plannedCas).toFixed(1);
+    hintEl.style.color = afterLoad < 0 ? 'var(--pink)' : '';
+    hintEl.textContent =
+      `Perfil: ${chosen.role} • Disp.: ${chosen.availableHours}h (de ${chosen.capNet}h)` +
+      (plannedCas > 0 ? ` • Após etapa (${plannedCas}h): ${afterLoad}h` : '');
   }
-  const chosen = getCascadeResourcePool(sprintId).find(r => r.id === devSel.value);
-  if (!chosen) {
-    hintEl.textContent = 'Selecione um recurso para ver perfil e saldo disponível.';
-    hintEl.style.color = '';
-    return;
-  }
-  const plannedCas = Math.max(0, parseFloat($('#cas-planned')?.value) || 0);
-  const afterLoad = +(chosen.availableHours - plannedCas).toFixed(1);
-  hintEl.style.color = afterLoad < 0 ? 'var(--pink)' : '';
-  hintEl.textContent =
-    `Perfil: ${chosen.role} • Disp.: ${chosen.availableHours}h (de ${chosen.capNet}h)` +
-    (plannedCas > 0 ? ` • Após etapa (${plannedCas}h): ${afterLoad}h` : '');
-}
   function openCascadeModal(itemId = null) {
     const isEdit = !!itemId;
     const item = isEdit ? getCascadeItems().find(x => x.id === itemId) : null;
@@ -4862,15 +4536,15 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
       sprintSel.value = isEdit ? (item.sprintId || '') : (sp?.id || '');
     }
 
-    const devSel = $('#cas-assignee');
-  if (devSel) {
-    const targetSpId = isEdit ? (item.sprintId || sp?.id) : sp?.id;
-    const pool = getCascadeResourcePool(targetSpId);
-    devSel.innerHTML = `<option value="UNASSIGNED">A Definir (Não Alocado)</option>` +
-      pool.map(r => `<option value="${r.id}">${r.name} — ${r.role} (${r.availableHours}h disp. / ${r.capNet}h)</option>`).join('');
-    devSel.value = isEdit ? (item.assigneeId || 'UNASSIGNED') : 'UNASSIGNED';
-    renderCascadeResourceHint(targetSpId);
-  }
+   const devSel = $('#cas-assignee');
+    if (devSel) {
+      const targetSpId = isEdit ? (item.sprintId || sp?.id) : sp?.id;
+      const pool = getCascadeResourcePool(targetSpId);
+      devSel.innerHTML = `<option value="UNASSIGNED">A Definir (Não Alocado)</option>` +
+        pool.map(r => `<option value="${r.id}">${r.name} — ${r.role} (${r.availableHours}h disp. / ${r.capNet}h)</option>`).join('');
+      devSel.value = isEdit ? (item.assigneeId || 'UNASSIGNED') : 'UNASSIGNED';
+      renderCascadeResourceHint(targetSpId);
+    }
 
     const depSel = $('#cas-depends-on');
     if (depSel) {
@@ -4902,6 +4576,7 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
     $('#btn-cas-delete')?.classList.toggle('hidden', !isEdit || !isPM());
     $('#modal-cascade')?.classList.remove('hidden');
   }
+  
 
   function handleCascadeSubmit(e) {
     e.preventDefault();
@@ -5207,23 +4882,180 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
     const ganttEl = $('#cascade-gantt-chart');
     if (!ganttEl) return;
 
-    const svgData = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680">
-        <rect width="100%" height="100%" fill="#0b1120" />
-        <foreignObject x="16" y="16" width="1168" height="648">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="color:#f8fafc;font-family:sans-serif;">
-            ${ganttEl.innerHTML}
-          </div>
-        </foreignObject>
-      </svg>
-    `;
+    const filteredItems = typeof getFilteredCascadeItems === 'function'
+      ? getFilteredCascadeItems()
+      : (state.cascadeItems || []);
+
+    const dated = (filteredItems || []).filter(it => it.startDate && it.endDate);
+    if (!dated.length) {
+      toast('Nenhuma tarefa com datas válidas para exportar.', 'warn');
+      return;
+    }
+
+    const isLight = document.body.classList.contains('light-mode');
+    const c = isLight
+      ? {
+          bg: '#f4f9ff',
+          panel: '#ffffff',
+          headBg: '#e0f0ff',
+          summaryBg: '#edf6ff',
+          border: '#c7dff5',
+          text: '#09182b',
+          muted: '#355473',
+          weekend: '#eef4fa',
+          summaryBar: '#0f294a',
+          normalBar: '#0284c7',
+          criticalBar: '#e11d48',
+          fill: 'rgba(255,255,255,0.35)',
+          arrow: '#47688a'
+        }
+      : {
+          bg: '#071226',
+          panel: '#0c1b36',
+          headBg: '#10254a',
+          summaryBg: '#12284f',
+          border: '#1e3a68',
+          text: '#f0f7ff',
+          muted: '#93b4d4',
+          weekend: '#0a1830',
+          summaryBar: '#bae6fd',
+          normalBar: '#38bdf8',
+          criticalBar: '#f43f5e',
+          fill: 'rgba(255,255,255,0.28)',
+          arrow: '#7dd3fc'
+        };
+
+    const esc = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const dayMs = 86400000;
+    const parseDay = (iso) => new Date(`${iso}T12:00:00`).getTime();
+    const minTs = Math.min(...dated.map(it => parseDay(it.startDate)));
+    const maxTs = Math.max(...dated.map(it => parseDay(it.endDate)));
+    const totalDays = Math.max(1, Math.round((maxTs - minTs) / dayMs) + 1);
+
+    const rows = typeof buildWbsRows === 'function' ? buildWbsRows(dated) : dated;
+    const criticalIds = typeof computeCriticalTaskIds === 'function'
+      ? computeCriticalTaskIds(rows)
+      : new Set();
+
+    const rowIndexById = new Map();
+    rows.forEach((r, idx) => { if (!r.isSummary) rowIndexById.set(r.id, idx); });
+
+    const leftW = 470;
+    const dayW = 28;
+    const headH = 42;
+    const rowH = 30;
+    const tlW = totalDays * dayW;
+    const totalW = leftW + tlW;
+    const totalH = headH + rows.length * rowH;
+
+    const colX = { id: 10, name: 48, dur: 278, start: 322, end: 382, pred: 438 };
+    const dowLetters = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+    const parts = [];
+
+    parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, Arial, sans-serif">`);
+    parts.push(`<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${c.arrow}"/></marker></defs>`);
+    parts.push(`<rect width="${totalW}" height="${totalH}" fill="${c.bg}"/>`);
+    parts.push(`<rect x="0" y="0" width="${leftW}" height="${totalH}" fill="${c.panel}"/>`);
+
+    parts.push(`<rect x="0" y="0" width="${totalW}" height="${headH}" fill="${c.headBg}"/>`);
+    parts.push(`<text x="${colX.id}" y="25" font-size="11" font-weight="700" fill="${c.text}">ID</text>`);
+    parts.push(`<text x="${colX.name}" y="25" font-size="11" font-weight="700" fill="${c.text}">Nome da Tarefa</text>`);
+    parts.push(`<text x="${colX.dur}" y="25" font-size="11" font-weight="700" fill="${c.text}">Dur.</text>`);
+    parts.push(`<text x="${colX.start}" y="25" font-size="11" font-weight="700" fill="${c.text}">Início</text>`);
+    parts.push(`<text x="${colX.end}" y="25" font-size="11" font-weight="700" fill="${c.text}">Fim</text>`);
+    parts.push(`<text x="${colX.pred}" y="25" font-size="11" font-weight="700" fill="${c.text}">Pred.</text>`);
+
+    for (let i = 0; i < totalDays; i++) {
+      const d = new Date(minTs + i * dayMs);
+      const x = leftW + i * dayW;
+      const isWe = d.getDay() === 0 || d.getDay() === 6;
+      if (isWe) {
+        parts.push(`<rect x="${x}" y="0" width="${dayW}" height="${totalH}" fill="${c.weekend}"/>`);
+      }
+      parts.push(`<line x1="${x}" y1="0" x2="${x}" y2="${totalH}" stroke="${c.border}" stroke-width="0.6" stroke-dasharray="2,2"/>`);
+      parts.push(`<text x="${x + dayW / 2}" y="17" font-size="9.5" font-weight="700" text-anchor="middle" fill="${c.muted}">${dowLetters[d.getDay()]}</text>`);
+      parts.push(`<text x="${x + dayW / 2}" y="31" font-size="9.5" text-anchor="middle" fill="${c.muted}">${String(d.getDate()).padStart(2, '0')}</text>`);
+    }
+
+    rows.forEach((r, idx) => {
+      const y = headH + idx * rowH;
+      const textY = y + 19;
+      if (r.isSummary) {
+        parts.push(`<rect x="0" y="${y}" width="${totalW}" height="${rowH}" fill="${c.summaryBg}"/>`);
+      }
+      parts.push(`<line x1="0" y1="${y + rowH}" x2="${totalW}" y2="${y + rowH}" stroke="${c.border}" stroke-width="0.8"/>`);
+
+      const fw = r.isSummary ? '700' : '400';
+      const titleText = r.title || '';
+      const label = titleText.length > 32 ? titleText.slice(0, 31) + '…' : titleText;
+      const depRow = r.dependsOn ? rows.find(x => x.id === r.dependsOn) : null;
+      const startLabel = typeof formatShortBr === 'function' ? formatShortBr(r.startDate) : r.startDate;
+      const endLabel = typeof formatShortBr === 'function' ? formatShortBr(r.endDate) : r.endDate;
+
+      parts.push(`<text x="${colX.id}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${esc(r.wbs || idx + 1)}</text>`);
+      parts.push(`<text x="${r.isSummary ? colX.name : colX.name + 12}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${esc(label)}</text>`);
+      parts.push(`<text x="${colX.dur}" y="${textY}" font-size="11" font-weight="${fw}" fill="${c.text}">${r.duration ?? ''}d</text>`);
+      parts.push(`<text x="${colX.start}" y="${textY}" font-size="10.5" fill="${c.muted}">${esc(startLabel)}</text>`);
+      parts.push(`<text x="${colX.end}" y="${textY}" font-size="10.5" fill="${c.muted}">${esc(endLabel)}</text>`);
+      parts.push(`<text x="${colX.pred}" y="${textY}" font-size="10.5" fill="${c.muted}">${r.isSummary ? '—' : esc(depRow ? depRow.wbs : '')}</text>`);
+
+      if (r.startDate && r.endDate) {
+        const sIdx = Math.max(0, Math.round((parseDay(r.startDate) - minTs) / dayMs));
+        const span = Math.max(1, Math.round((parseDay(r.endDate) - parseDay(r.startDate)) / dayMs) + 1);
+        const bx = leftW + sIdx * dayW;
+        const bw = Math.max(10, span * dayW);
+
+        if (r.isSummary) {
+          parts.push(`<rect x="${bx}" y="${y + 11}" width="${bw}" height="6" rx="2" fill="${c.summaryBar}"/>`);
+          parts.push(`<polygon points="${bx},${y + 16} ${bx + 7},${y + 16} ${bx},${y + 22}" fill="${c.summaryBar}"/>`);
+          parts.push(`<polygon points="${bx + bw},${y + 16} ${bx + bw - 7},${y + 16} ${bx + bw},${y + 22}" fill="${c.summaryBar}"/>`);
+        } else {
+          const isCrit = criticalIds.has(r.id);
+          const pct = r.planned > 0 ? Math.min(100, Math.round((r.executed / r.planned) * 100)) : 0;
+          parts.push(`<rect x="${bx}" y="${y + 8}" width="${bw}" height="14" rx="4" fill="${isCrit ? c.criticalBar : c.normalBar}"/>`);
+          if (pct > 0) {
+            parts.push(`<rect x="${bx}" y="${y + 8}" width="${Math.round((bw * pct) / 100)}" height="14" rx="4" fill="${c.fill}"/>`);
+          }
+        }
+      }
+    });
+
+    rows.forEach((r, toIdx) => {
+      if (r.isSummary || !r.dependsOn) return;
+      const fromIdx = rowIndexById.get(r.dependsOn);
+      if (fromIdx === undefined) return;
+      const fromRow = rows[fromIdx];
+      if (!fromRow.endDate || !r.startDate) return;
+
+      const x1 = leftW + (Math.round((parseDay(fromRow.endDate) - minTs) / dayMs) + 1) * dayW;
+      const y1 = headH + fromIdx * rowH + rowH / 2;
+      const x2 = leftW + Math.round((parseDay(r.startDate) - minTs) / dayMs) * dayW;
+      const y2 = headH + toIdx * rowH + rowH / 2;
+      const midX = x1 + 6;
+      const elbowY = y2 > y1 ? y2 - 6 : y2 + 6;
+      const d = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${elbowY} L ${x2} ${elbowY} L ${x2} ${y2}`;
+      parts.push(`<path d="${d}" fill="none" stroke="${c.arrow}" stroke-width="1.3" marker-end="url(#arr)"/>`);
+    });
+
+    parts.push(`<line x1="${leftW}" y1="0" x2="${leftW}" y2="${totalH}" stroke="${c.border}" stroke-width="1.5"/>`);
+    parts.push(`<rect x="0.5" y="0.5" width="${totalW - 1}" height="${totalH - 1}" fill="none" stroke="${c.border}" stroke-width="1"/>`);
+    parts.push(`</svg>`);
+
+    const svgData = parts.join('');
     const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'gantt_demandas_cascata.svg';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     if (typeof SoundFX?.chime === 'function') SoundFX.chime();
     toast('Gráfico de Gantt exportado (.svg)!', 'success');
   }
@@ -5398,20 +5230,12 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
     };
   }
 
-  async function initApp() {
+  function initApp() {
     applySavedTheme();
     ensureFirstPasswordModal();
     bindEvents();
     initSingleFloatingHorizontalScrollbar();
     initFirebaseSync();
-
-    const base = getFirebaseBaseUrl();
-    if (base) {
-      await Promise.race([
-        pullFirebaseState(),
-        new Promise(resolve => setTimeout(resolve, 2500))
-      ]);
-    }
 
     if (currentUserId && getUsers().some(u => u.id === currentUserId && u.active !== false)) {
       $('#login-overlay')?.classList.add('hidden');
@@ -6088,7 +5912,7 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
   };
 
   // =========================================================================
-  // OCP — IDENTIDADE COMERCIAL (Operations & Projects Center)
+  // DASHBOARD EXECUTIVO — PREVISÃO DE DISPONIBILIDADE POR DEV (ÁGIL + CASCATA)
   // =========================================================================
   (function applyOcpBranding() {
     document.title = 'OCP — Operations & Projects Center';
@@ -6109,10 +5933,6 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
       apply();
     }
   })();
-
-  // =========================================================================
-  // DASHBOARD EXECUTIVO — PREVISÃO DE DISPONIBILIDADE POR DEV (OPERACIONES)
-  // =========================================================================
   const capState = { mode: 'chart' };
   const CAP_DAY_MS = 86400000;
   const CAP_WORK_HOURS = typeof PRODUCTIVE_HOURS_PER_DAY === 'number' ? PRODUCTIVE_HOURS_PER_DAY : 6;
@@ -6122,7 +5942,8 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
   }
 
   function capBuildHorizon(startIso, granularity = 'daily') {
-    const base = new Date(`${startIso || '2026-12-21'}T12:00:00`);
+    const fallbackStart = getSprint()?.startDate || getTodayIsoLocal();
+const base = new Date(`${startIso || fallbackStart}T12:00:00`);
     const count = granularity === 'weekly' ? 6 : 10;
     const buckets = [];
     for (let i = 0; i < count; i++) {
@@ -6147,7 +5968,7 @@ function renderCascadeResourceHint(sprintId = state.activeSprintId) {
     return item.status === 'concluido' ? 0 : Math.max(0, planned - executed);
   }
 
-function capComputeForecast(startIso, granularity, userFilter, effortMode) {
+  function capComputeForecast(startIso, granularity, userFilter, effortMode) {
     const sp = getSprint();
     const devs = (state.users || []).filter(u => u.role === 'DEV' && u.active !== false);
     const filteredDevs = userFilter && userFilter !== 'ALL' ? devs.filter(d => d.id === userFilter) : devs;
@@ -6227,8 +6048,7 @@ function capComputeForecast(startIso, granularity, userFilter, effortMode) {
       return { dev, buckets, totalHours, freeLabel };
     });
   }
-
-  window.renderCapForecast = function renderCapForecast() {
+window.renderCapForecast = function renderCapForecast() {
     const body = document.getElementById('capForecastBody');
     if (!body) return;
 
@@ -6258,7 +6078,6 @@ function capComputeForecast(startIso, granularity, userFilter, effortMode) {
         </table>`;
       return;
     }
-
     const isLight = document.body.classList.contains('light-mode');
     const axisColor = isLight ? '#64748b' : '#93b4d4';
     const lineColor = '#fb923c';
@@ -6340,4 +6159,8 @@ function capComputeForecast(startIso, granularity, userFilter, effortMode) {
     }
     window.renderCapForecast();
   };
+
+  if (document.getElementById('exec-dev-forecast-section')) {
+    window.initExecutiveDevForecast();
+  }
 })();
