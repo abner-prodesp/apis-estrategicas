@@ -6086,7 +6086,8 @@ window.renderCapForecast = function renderCapForecast() {
     window.renderCapForecast();
   };
 
- if (document.getElementById('exec-dev-forecast-section')) {
+  if (document.getElementById('exec-dev-forecast-section')) {
     window.initExecutiveDevForecast();
   }
-}();
+}
+})();
