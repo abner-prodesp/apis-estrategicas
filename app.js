@@ -548,7 +548,7 @@
   function canOperateBilling(uid = currentUserId) {
     const u = getUser(uid);
     if (!u || u.active === false) return false;
-    if (u.role === 'PM' || u.role === 'LT') return true;
+   // if (u.role === 'PM' || u.role === 'LT') return true;
     return (state.billingPermissions?.operators || []).includes(u.id);
   }
 
