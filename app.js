@@ -2827,7 +2827,7 @@ function getCardExecutedInSprint(card, sprintId) {
    if (typeof window.initExecutiveDevForecast === 'function') {
       window.initExecutiveDevForecast();
     }
-
+  }
   function calculateDemandEstimate({ complexity = 'Média', devHours = 28 } = {}) {
     const active = getActiveBillingRates();
     const validComp = active.complexity[complexity] ? complexity : 'Média';
@@ -6089,5 +6089,4 @@ window.renderCapForecast = function renderCapForecast() {
   if (document.getElementById('exec-dev-forecast-section')) {
     window.initExecutiveDevForecast();
   }
-}
 })();
