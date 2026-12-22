@@ -84,7 +84,8 @@
   let createTargetStatus = 'afazer';
   let firebaseSyncTimer = null;
   let lastRemoteSignature = '';
-
+let lastLocalEditAt = 0;
+  window.__lastLocalUserEditAt = 0;
   const EFFORT_COMPLEXITY_RATES = {
     'Baixa':   { mult: 1.00, lt: 0.10, gp: 0.10 },
     'Média':   { mult: 1.25, lt: 0.15, gp: 0.10 },
@@ -430,6 +431,10 @@
   async function pullFirebaseState() {
     const base = getFirebaseBaseUrl();
     if (!base) return;
+    const recentEditAt = Math.max(lastLocalEditAt, window.__lastLocalUserEditAt || 0);
+    if (Date.now() - recentEditAt < 10000) {
+      return;
+    }
     try {
       const res = await fetch(`${base}/apis_estrategicas_state.json?t=${Date.now()}`, { cache: 'no-store' });
       if (res.status === 404) {
@@ -498,6 +503,7 @@
 
   function saveState() {
     try {
+      lastLocalEditAt = Math.max(lastLocalEditAt, window.__lastLocalUserEditAt || 0, Date.now());
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
       console.error('Erro ao salvar no localStorage:', e);
@@ -535,13 +541,13 @@
   function canAccessModule(mod, uid = currentUserId) {
     const u = getUser(uid);
     if (!u || u.active === false) return false;
-    if (u.role === 'PM' || u.role === 'LT') return true;
-    if (mod === 'billing') {
-      const ops = state.billingPermissions?.operators || [];
-      const crs = state.billingPermissions?.manualCreators || [];
-      if (ops.includes(u.id) || crs.includes(u.id)) return true;
+    if (u.role === 'PM') return true;
+
+    if (Array.isArray(u.modules)) {
+      return u.modules.includes(mod);
     }
-    const mods = Array.isArray(u.modules) ? u.modules : (ROLE_DEFAULT_MODULES[u.role] || []);
+
+    const mods = ROLE_DEFAULT_MODULES[u.role] || [];
     return mods.includes(mod);
   }
 
@@ -1032,12 +1038,16 @@ function getCardExecutedInSprint(card, sprintId) {
                 </td>
                 <td>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:440px;">
-                    ${ALL_MODULES.map(m => `
-                      <label class="checkbox-inline" style="margin-top:0;font-size:11px;">
-                        <input type="checkbox" class="um-mod-cb" data-mod="${m}" ${canAccessModule(m, u.id) ? 'checked' : ''} ${u.role === 'PM' ? 'disabled' : ''} />
-                        <span>${MODULE_LABELS[m].split(' ')[0]}</span>
-                      </label>
-                    `).join('')}
+                    ${ALL_MODULES.map(m => {
+                      const userMods = Array.isArray(u.modules) ? u.modules : (ROLE_DEFAULT_MODULES[u.role] || []);
+                      const isChecked = u.role === 'PM' ? true : userMods.includes(m);
+                      return `
+                        <label class="checkbox-inline" style="margin-top:0;font-size:11px;">
+                          <input type="checkbox" class="um-mod-cb" data-mod="${m}" ${isChecked ? 'checked' : ''} ${u.role === 'PM' ? 'disabled' : ''} />
+                          <span>${MODULE_LABELS[m].split(' ')[0]}</span>
+                        </label>
+                      `;
+                    }).join('')}
                   </div>
                 </td>
                 <td>
@@ -1111,10 +1121,25 @@ function getCardExecutedInSprint(card, sprintId) {
       tr.querySelectorAll('.um-mod-cb').forEach(cb => {
         cb.addEventListener('change', () => {
           const mod = cb.dataset.mod;
-          const setMods = new Set(targetUser.modules || []);
-          if (cb.checked) setMods.add(mod);
-          else setMods.delete(mod);
+          const baseMods = Array.isArray(targetUser.modules)
+            ? targetUser.modules
+            : [...(ROLE_DEFAULT_MODULES[targetUser.role] || [])];
+          const setMods = new Set(baseMods);
+
+          if (cb.checked) {
+            setMods.add(mod);
+          } else {
+            setMods.delete(mod);
+            if (mod === 'billing' && state.billingPermissions) {
+              state.billingPermissions.operators = (state.billingPermissions.operators || []).filter(id => id !== uid);
+              state.billingPermissions.manualCreators = (state.billingPermissions.manualCreators || []).filter(id => id !== uid);
+            }
+          }
+
           targetUser.modules = Array.from(setMods);
+          targetUser._modulesUpdatedAt = Date.now();
+          window.__lastLocalUserEditAt = Date.now();
+
           saveState();
           SoundFX.drop();
           renderHeaderAndUser();
